@@ -1,0 +1,2618 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Functions Lab</title>
+    <meta
+      name="description"
+      content="An interactive beginner guide to Python functions featuring an animated function machine, step-by-step call simulator, return vs print comparison, and comprehension quiz."
+    />
+    <meta property="og:title" content="Python Functions Lab" />
+    <meta
+      property="og:description"
+      content="An interactive beginner guide to Python functions featuring an animated function machine, step-by-step call simulator, return vs print comparison, and comprehension quiz."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --bg-canvas: #05070d;
+        --bg-glass: rgba(10, 15, 28, 0.56);
+        --bg-panel: rgba(15, 23, 42, 0.48);
+        --bg-panel-deep: rgba(5, 8, 15, 0.54);
+        --bg-code: rgba(3, 6, 12, 0.8);
+        --bg-code-line-active: rgba(255, 212, 59, 0.18);
+        --border-hairline: rgba(148, 163, 184, 0.2);
+        --border-strong: rgba(148, 163, 184, 0.34);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --py-blue: #3776ab;
+        --py-blue-bright: #4b8bbe;
+        --py-blue-light: #7dd3fc;
+        --py-blue-soft: rgba(55, 118, 171, 0.22);
+        --py-yellow: #ffd43b;
+        --py-yellow-hover: #ffe066;
+        --py-yellow-soft: rgba(255, 212, 59, 0.16);
+        --accent-emerald: #34d399;
+        --accent-emerald-soft: rgba(16, 185, 129, 0.16);
+        --accent-red: #f87171;
+        --accent-red-soft: rgba(239, 68, 68, 0.16);
+        --font-display: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        --font-body: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+        --radius-lg: 16px;
+        --radius-md: 11px;
+        --radius-sm: 8px;
+        --shadow-glass: 0 14px 36px rgba(0, 0, 0, 0.5);
+        --machine-duration: 2400ms;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-canvas);
+      }
+
+      body {
+        margin: 0;
+        position: relative;
+        min-height: 100vh;
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background-color: var(--bg-canvas);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Black Python-Themed Backdrop with Python Logos & Symbols */
+      .py-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-color: #05070d;
+        background-image:
+          radial-gradient(circle at 14% 12%, rgba(55, 118, 171, 0.28) 0%, transparent 46%),
+          radial-gradient(circle at 86% 22%, rgba(255, 212, 59, 0.14) 0%, transparent 40%),
+          radial-gradient(circle at 70% 82%, rgba(55, 118, 171, 0.2) 0%, transparent 48%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0 90 H360 M0 180 H360 M0 270 H360 M90 0 V360 M180 0 V360 M270 0 V360'/%3E%3C/g%3E%3Cg font-family='monospace' font-weight='700' font-size='14'%3E%3Ctext x='24' y='44' fill='%233776ab' fill-opacity='0.20'%3Edef%3C/text%3E%3Ctext x='220' y='54' fill='%23ffd43b' fill-opacity='0.14'%3Ereturn%3C/text%3E%3Ctext x='110' y='152' fill='%2394a3b8' fill-opacity='0.11'%3E%26gt;%26gt;%26gt;%3C/text%3E%3Ctext x='288' y='142' fill='%233776ab' fill-opacity='0.16'%3E()%3C/text%3E%3Ctext x='32' y='244' fill='%23ffd43b' fill-opacity='0.13'%3Esqrt()%3C/text%3E%3Ctext x='232' y='324' fill='%2394a3b8' fill-opacity='0.11'%3ENone%3C/text%3E%3C/g%3E%3Cg transform='translate(142,30) scale(0.46)' opacity='0.22'%3E%3Cpath d='M54 4C27 4 29 16 29 16v13h26v4H18S4 31 4 58s12 26 12 26h8V70s-1-14 14-14h24s14 0 14-13V18S78 4 54 4zm-14 8a5 5 0 1 1 0 10 5 5 0 0 1 0-10z' fill='%233776ab'/%3E%3Cpath d='M55 106c27 0 25-12 25-12V81H54v-4h37s14 2 14-25-12-26-12-26h-8v14s1 14-14 14H47s-14 0-14 13v25s-2 14 22 14zm14-8a5 5 0 1 1 0-10 5 5 0 0 1 0 10z' fill='%23ffd43b'/%3E%3C/g%3E%3Cg transform='translate(284,218) scale(0.56) rotate(-10)' opacity='0.20'%3E%3Cpath d='M54 4C27 4 29 16 29 16v13h26v4H18S4 31 4 58s12 26 12 26h8V70s-1-14 14-14h24s14 0 14-13V18S78 4 54 4zm-14 8a5 5 0 1 1 0 10 5 5 0 0 1 0-10z' fill='%233776ab'/%3E%3Cpath d='M55 106c27 0 25-12 25-12V81H54v-4h37s14 2 14-25-12-26-12-26h-8v14s1 14-14 14H47s-14 0-14 13v25s-2 14 22 14zm14-8a5 5 0 1 1 0-10 5 5 0 0 1 0 10z' fill='%23ffd43b'/%3E%3C/g%3E%3Cg transform='translate(38,284) scale(0.38) rotate(8)' opacity='0.18'%3E%3Cpath d='M54 4C27 4 29 16 29 16v13h26v4H18S4 31 4 58s12 26 12 26h8V70s-1-14 14-14h24s14 0 14-13V18S78 4 54 4zm-14 8a5 5 0 1 1 0 10 5 5 0 0 1 0-10z' fill='%233776ab'/%3E%3Cpath d='M55 106c27 0 25-12 25-12V81H54v-4h37s14 2 14-25-12-26-12-26h-8v14s1 14-14 14H47s-14 0-14 13v25s-2 14 22 14zm14-8a5 5 0 1 1 0-10 5 5 0 0 1 0 10z' fill='%23ffd43b'/%3E%3C/g%3E%3C/svg%3E");
+        background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+        background-size: cover, cover, cover, 360px 360px;
+      }
+
+      .topbar,
+      main,
+      .footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Focus ring accessibility */
+      :focus-visible {
+        outline: 2px solid var(--py-yellow);
+        outline-offset: 2px;
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+        color: var(--py-yellow);
+        font-weight: 600;
+      }
+
+      /* Top Bar (3-zone contract) */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(5, 7, 13, 0.65);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .topbar-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .topnav a {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        border-bottom: 2px solid transparent;
+        transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .topnav a:hover {
+        color: var(--py-yellow);
+        border-bottom-color: var(--py-yellow);
+      }
+
+      .topbar-cta {
+        flex-shrink: 0;
+      }
+
+      /* Shared Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 20px;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background-color: var(--py-yellow);
+        color: #0f172a;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: var(--py-yellow-hover);
+      }
+
+      .btn-blue {
+        background-color: var(--py-blue);
+        color: #ffffff;
+        border-color: rgba(125, 211, 252, 0.25);
+      }
+
+      .btn-blue:hover:not(:disabled) {
+        background-color: var(--py-blue-bright);
+      }
+
+      .btn-secondary {
+        background-color: rgba(15, 23, 42, 0.58);
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background-color: rgba(30, 41, 59, 0.78);
+        border-color: var(--py-yellow);
+      }
+
+      /* Page Layout */
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .hero {
+        padding: 46px 0 34px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .hero-meta {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--py-blue-light);
+        letter-spacing: 0.01em;
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        margin: 0 0 14px;
+        max-width: 24ch;
+        text-wrap: balance;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+        max-width: 66ch;
+        margin: 0;
+      }
+
+      .section {
+        padding: 46px 0;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .section:last-of-type {
+        border-bottom: none;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+        margin: 0 0 6px;
+      }
+
+      .section-subtitle {
+        font-size: 0.98rem;
+        color: var(--text-secondary);
+        margin: 0;
+        max-width: 64ch;
+      }
+
+      /* Dark Glassmorphism Card */
+      .surface {
+        background: var(--bg-glass);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-glass);
+        padding: 24px;
+      }
+
+      /* Section 1: Function Machine */
+      .machine-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: var(--bg-panel-deep);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+      }
+
+      .seg-btn {
+        min-height: 40px;
+        padding: 8px 14px;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .seg-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .seg-btn[aria-pressed='true'] {
+        background: var(--py-blue);
+        color: #ffffff;
+      }
+
+      .input-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .field-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+
+      .num-input {
+        width: 102px;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--py-yellow);
+        background: var(--bg-panel-deep);
+        text-align: center;
+      }
+
+      .machine-stage {
+        position: relative;
+        background: rgba(5, 8, 15, 0.45);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 20px 16px 14px;
+        overflow: hidden;
+      }
+
+      .machine-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+      }
+
+      /* Gear rotations */
+      .gear {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .machine-stage.is-spinning .gear-cw {
+        animation: spin-cw calc(var(--machine-duration) * 0.45) linear infinite;
+      }
+
+      .machine-stage.is-spinning .gear-ccw {
+        animation: spin-ccw calc(var(--machine-duration) * 0.34) linear infinite;
+      }
+
+      .machine-stage.is-spinning .gear-fast {
+        animation: spin-cw calc(var(--machine-duration) * 0.25) linear infinite;
+      }
+
+      @keyframes spin-cw {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes spin-ccw {
+        from {
+          transform: rotate(360deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      /* Animated Balls */
+      .ball-in,
+      .ball-out {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .ball-in.is-resting {
+        opacity: 1;
+        transform: translate(0px, 0px);
+      }
+
+      .ball-in.is-entering {
+        animation: move-in-pipe calc(var(--machine-duration) * 0.36) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .ball-out.is-resting {
+        opacity: 1;
+        transform: translate(225px, 0px);
+      }
+
+      .ball-out.is-exiting {
+        animation: move-out-pipe calc(var(--machine-duration) * 0.36) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes move-in-pipe {
+        0% {
+          opacity: 1;
+          transform: translate(0px, 0px) scale(1);
+        }
+        80% {
+          opacity: 1;
+          transform: translate(205px, 0px) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(225px, 0px) scale(0.75);
+        }
+      }
+
+      @keyframes move-out-pipe {
+        0% {
+          opacity: 0;
+          transform: translate(0px, 0px) scale(0.75);
+        }
+        20% {
+          opacity: 1;
+          transform: translate(24px, 0px) scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(225px, 0px) scale(1);
+        }
+      }
+
+      .machine-box-glow {
+        transition: stroke 180ms ease;
+      }
+
+      .machine-stage.is-spinning .machine-box-glow {
+        stroke: var(--py-yellow);
+      }
+
+      .machine-status-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-hairline);
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+      }
+
+      .machine-status-text strong {
+        color: var(--text-primary);
+      }
+
+      .machine-equation {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        color: var(--py-yellow);
+      }
+
+      /* Section 2: Step-by-Step Simulator */
+      .sim-controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .sim-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .speed-control {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .speed-slider {
+        width: 140px;
+        accent-color: var(--py-yellow);
+        cursor: pointer;
+        height: 24px;
+      }
+
+      .speed-value {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--py-yellow);
+        min-width: 46px;
+      }
+
+      .sim-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .panel-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .panel-title {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0;
+      }
+
+      .panel-meta {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+
+      /* Code Panel */
+      .code-frame {
+        background: var(--bg-code);
+        border: 1px solid rgba(55, 118, 171, 0.32);
+        border-radius: var(--radius-md);
+        padding: 16px 0;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 0.94rem;
+        line-height: 1.75;
+        color: #e2e8f0;
+      }
+
+      .code-line {
+        display: flex;
+        align-items: center;
+        padding: 3px 16px;
+        transition: background-color 180ms ease;
+        white-space: pre;
+      }
+
+      .code-line.is-active {
+        background-color: var(--bg-code-line-active);
+      }
+
+      .line-num {
+        width: 28px;
+        flex-shrink: 0;
+        color: #64748b;
+        font-variant-numeric: tabular-nums;
+        user-select: none;
+        font-size: 0.82rem;
+      }
+
+      .line-arrow {
+        width: 22px;
+        flex-shrink: 0;
+        color: var(--py-yellow);
+        font-weight: 700;
+        opacity: 0;
+        transition: opacity 160ms ease;
+      }
+
+      .code-line.is-active .line-arrow {
+        opacity: 1;
+      }
+
+      .line-code {
+        flex: 1;
+      }
+
+      .tok-kw {
+        color: #60a5fa;
+        font-weight: 700;
+      }
+      .tok-fn {
+        color: #ffd43b;
+        font-weight: 600;
+      }
+      .tok-param {
+        color: #f9a8d4;
+      }
+      .tok-num {
+        color: #6ee7b7;
+      }
+      .tok-op {
+        color: #cbd5e1;
+      }
+      .tok-str {
+        color: #fca5a5;
+      }
+
+      .step-narration {
+        margin-top: 14px;
+        padding: 14px 16px;
+        background: var(--bg-panel);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+        font-size: 0.94rem;
+        color: var(--text-secondary);
+      }
+
+      .step-narration-label {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--py-yellow);
+        margin-bottom: 4px;
+      }
+
+      /* Right stack: Call Panel + Output Console */
+      .sim-side-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .inspect-box {
+        background: var(--bg-panel);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 18px;
+        flex: 1;
+      }
+
+      .kv-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .kv-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        background: var(--bg-panel-deep);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+      }
+
+      .kv-key {
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        color: var(--text-secondary);
+      }
+
+      .kv-val {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .kv-val.is-blue {
+        color: var(--py-blue-light);
+      }
+      .kv-val.is-yellow {
+        color: var(--py-yellow);
+      }
+      .kv-val.is-emerald {
+        color: var(--accent-emerald);
+      }
+
+      .console-box {
+        background: var(--bg-code);
+        color: #f8fafc;
+        border: 1px solid rgba(55, 118, 171, 0.32);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        min-height: 126px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .console-header {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .console-output {
+        font-variant-numeric: tabular-nums;
+        line-height: 1.6;
+      }
+
+      .console-prompt {
+        color: var(--text-muted);
+      }
+
+      .console-result {
+        color: var(--py-yellow);
+        font-weight: 700;
+        font-size: 1.08rem;
+      }
+
+      .console-muted {
+        color: #64748b;
+        font-style: italic;
+      }
+
+      /* Section 3: return vs print */
+      .compare-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .compare-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .compare-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        background: var(--bg-panel);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 20px;
+      }
+
+      .compare-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .compare-card-title {
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0;
+      }
+
+      .state-tag {
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .state-tag.is-good {
+        color: var(--accent-emerald);
+      }
+
+      .state-tag.is-warn {
+        color: var(--accent-red);
+      }
+
+      .compare-desc {
+        margin: 6px 0 0;
+        font-size: 0.94rem;
+        color: var(--text-secondary);
+      }
+
+      .trace-panel {
+        background: var(--bg-panel-deep);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        display: grid;
+        gap: 10px;
+        font-size: 0.9rem;
+      }
+
+      .trace-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .trace-label {
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .trace-value {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        text-align: right;
+        color: var(--text-primary);
+      }
+
+      .trace-value.is-emerald {
+        color: var(--accent-emerald);
+      }
+
+      .trace-value.is-red {
+        color: var(--accent-red);
+      }
+
+      /* Section 4: Quiz */
+      .quiz-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .quiz-question {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 16px;
+        line-height: 1.35;
+      }
+
+      .quiz-options {
+        display: grid;
+        gap: 10px;
+      }
+
+      .quiz-opt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 16px;
+        text-align: left;
+        background: var(--bg-panel);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-body);
+        font-size: 0.96rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .quiz-opt:hover:not(:disabled) {
+        border-color: var(--py-yellow);
+        background: var(--py-blue-soft);
+      }
+
+      .quiz-opt-key {
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        background: var(--bg-panel-deep);
+        border: 1px solid var(--border-hairline);
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        flex-shrink: 0;
+      }
+
+      .quiz-opt.is-correct {
+        background: var(--accent-emerald-soft);
+        border-color: var(--accent-emerald);
+      }
+
+      .quiz-opt.is-correct .quiz-opt-key {
+        background: var(--accent-emerald);
+        border-color: var(--accent-emerald);
+        color: #05070d;
+      }
+
+      .quiz-opt.is-wrong {
+        background: var(--accent-red-soft);
+        border-color: var(--accent-red);
+      }
+
+      .quiz-opt.is-wrong .quiz-opt-key {
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        color: #05070d;
+      }
+
+      .quiz-feedback {
+        margin-top: 16px;
+        padding: 16px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-hairline);
+        font-size: 0.95rem;
+        display: none;
+      }
+
+      .quiz-feedback.is-visible {
+        display: block;
+      }
+
+      .quiz-feedback.is-correct {
+        background: var(--accent-emerald-soft);
+        border-color: rgba(52, 211, 153, 0.45);
+        color: #ecfdf5;
+      }
+
+      .quiz-feedback.is-correct code {
+        color: #6ee7b7;
+      }
+
+      .quiz-feedback.is-wrong {
+        background: var(--accent-red-soft);
+        border-color: rgba(248, 113, 113, 0.45);
+        color: #fef2f2;
+      }
+
+      .quiz-feedback.is-wrong code {
+        color: #fca5a5;
+      }
+
+      .quiz-feedback-title {
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .quiz-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 18px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .quiz-nav-dots {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .quiz-step-btn {
+        min-width: 38px;
+        min-height: 38px;
+        padding: 6px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-panel-deep);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+      }
+
+      .quiz-step-btn:hover {
+        border-color: var(--py-yellow);
+        color: var(--text-primary);
+      }
+
+      .quiz-step-btn[aria-current='true'] {
+        background: var(--py-blue);
+        border-color: var(--py-blue-light);
+        color: #ffffff;
+      }
+
+      .quiz-step-btn.is-done-correct {
+        border-color: var(--accent-emerald);
+        color: var(--accent-emerald);
+      }
+
+      .quiz-step-btn.is-done-correct[aria-current='true'] {
+        background: var(--accent-emerald);
+        border-color: var(--accent-emerald);
+        color: #05070d;
+      }
+
+      .quiz-step-btn.is-done-wrong {
+        border-color: var(--accent-red);
+        color: var(--accent-red);
+      }
+
+      .quiz-step-btn.is-done-wrong[aria-current='true'] {
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        color: #05070d;
+      }
+
+      .quiz-progress-meta {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .quiz-actions {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .quiz-pager {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Footer */
+      .footer {
+        padding: 28px 0 40px;
+        border-top: 1px solid var(--border-hairline);
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        .sim-grid,
+        .compare-grid,
+        .quiz-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .topnav {
+          display: none;
+        }
+        .topbar-inner {
+          padding: 10px 16px;
+        }
+        .container {
+          padding: 0 16px;
+        }
+        .surface {
+          padding: 16px;
+        }
+        .hero {
+          padding: 28px 0 24px;
+        }
+        .section {
+          padding: 32px 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .machine-stage.is-spinning .gear-cw,
+        .machine-stage.is-spinning .gear-ccw,
+        .machine-stage.is-spinning .gear-fast {
+          animation: none;
+        }
+        .ball-in.is-entering {
+          animation: none;
+          opacity: 0;
+        }
+        .ball-out.is-exiting {
+          animation: none;
+          opacity: 1;
+          transform: translate(225px, 0px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Subtle Python IDE Ambient Glow & Symbol Texture -->
+    <div class="py-backdrop" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand-wordmark">Python Functions Lab</a>
+        <nav class="topnav" aria-label="Lesson sections">
+          <a href="#machine">Function Machine</a>
+          <a href="#simulator">Step Simulator</a>
+          <a href="#compare">Return vs Print</a>
+          <a href="#quiz">Check Quiz</a>
+        </nav>
+        <div class="topbar-cta">
+          <button type="button" class="btn btn-primary" id="hero-run-btn">Run Function</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-meta">Beginner Python · Functions, Parameters &amp; Return Values</div>
+        <h1>See how Python functions turn inputs into outputs</h1>
+        <p>
+          A Python function is a reusable mini-machine: you send an argument in, Python runs the
+          indented code inside <code>def</code>, and <code>return</code> sends the answer back out.
+          Test real inputs below and watch every step execute.
+        </p>
+      </section>
+
+      <!-- Section 1: Animated Function Machine -->
+      <section id="machine" class="section" aria-labelledby="machine-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="machine-heading" class="section-title">01. The Function Machine</h2>
+            <p class="section-subtitle">
+              Send a number into the input pipe, watch the Python Blue and Yellow gears process it,
+              and catch the returned result on the right.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface">
+          <div class="machine-toolbar">
+            <div class="segmented" role="group" aria-label="Choose function">
+              <button type="button" class="seg-btn" data-fn="square" aria-pressed="true">
+                square(x)
+              </button>
+              <button type="button" class="seg-btn" data-fn="double" aria-pressed="false">
+                double(x)
+              </button>
+              <button type="button" class="seg-btn" data-fn="is_even" aria-pressed="false">
+                is_even(x)
+              </button>
+              <button type="button" class="seg-btn" data-fn="cube" aria-pressed="false">
+                cube(x)
+              </button>
+              <button type="button" class="seg-btn" data-fn="sqrt" aria-pressed="false">
+                sqrt(x)
+              </button>
+            </div>
+
+            <div class="input-group">
+              <label for="shared-input" class="field-label">Input value (x):</label>
+              <input
+                id="shared-input"
+                type="number"
+                class="num-input"
+                value="4"
+                step="1"
+                aria-label="Input value x"
+              />
+              <button type="button" class="btn btn-primary" id="machine-run-btn">
+                Feed Input &amp; Run
+              </button>
+            </div>
+          </div>
+
+          <div class="machine-stage" id="machine-stage">
+            <svg
+              class="machine-svg"
+              viewBox="0 0 820 260"
+              role="img"
+              aria-label="Animated function machine with input pipe, Python Blue and Yellow spinning gears, and output pipe"
+            >
+              <defs>
+                <linearGradient id="pipeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="50%" stop-color="#334155" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#05080f" />
+                </linearGradient>
+                <clipPath id="gearWindowClip">
+                  <rect x="285" y="76" width="250" height="122" rx="10" />
+                </clipPath>
+              </defs>
+
+              <!-- Pipe labels -->
+              <text
+                x="130"
+                y="72"
+                text-anchor="middle"
+                font-family="Segoe UI, system-ui, sans-serif"
+                font-size="13"
+                font-weight="700"
+                fill="#7dd3fc"
+              >
+                INPUT PIPE (Argument)
+              </text>
+              <text
+                x="690"
+                y="72"
+                text-anchor="middle"
+                font-family="Segoe UI, system-ui, sans-serif"
+                font-size="13"
+                font-weight="700"
+                fill="#ffd43b"
+              >
+                OUTPUT PIPE (Return)
+              </text>
+
+              <!-- Left Input Pipe -->
+              <rect x="24" y="106" width="246" height="56" rx="6" fill="url(#pipeGrad)" stroke="#475569" stroke-width="1.5" />
+              <!-- Input funnel flare -->
+              <polygon points="14,92 34,106 34,162 14,176" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+              <!-- Pipe collar left -->
+              <rect x="258" y="98" width="14" height="72" rx="3" fill="#3776ab" />
+
+              <!-- Right Output Pipe -->
+              <rect x="550" y="106" width="246" height="56" rx="6" fill="url(#pipeGrad)" stroke="#475569" stroke-width="1.5" />
+              <!-- Output funnel flare -->
+              <polygon points="806,92 786,106 786,162 806,176" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+              <!-- Pipe collar right -->
+              <rect x="548" y="98" width="14" height="72" rx="3" fill="#ffd43b" />
+
+              <!-- Direction arrows inside pipes -->
+              <path d="M96 134 L118 134 M112 128 L119 134 L112 140" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M180 134 L202 134 M196 128 L203 134 L196 140" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M618 134 L640 134 M634 128 L641 134 L634 140" stroke="#ffd43b" stroke-opacity="0.7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M702 134 L724 134 M718 128 L725 134 L718 140" stroke="#ffd43b" stroke-opacity="0.7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Animated Input Ball (Python Blue) -->
+              <g class="ball-in is-resting" id="ball-in">
+                <circle cx="62" cy="134" r="24" fill="#3776ab" stroke="#7dd3fc" stroke-width="2.5" />
+                <text
+                  id="ball-in-text"
+                  x="62"
+                  y="140"
+                  text-anchor="middle"
+                  font-family="Cascadia Code, Consolas, monospace"
+                  font-size="15"
+                  font-weight="700"
+                  fill="#ffffff"
+                >
+                  4
+                </text>
+              </g>
+
+              <!-- Animated Output Ball (Python Yellow) -->
+              <g class="ball-out" id="ball-out">
+                <circle cx="532" cy="134" r="25" fill="#ffd43b" stroke="#fef08a" stroke-width="2.5" />
+                <text
+                  id="ball-out-text"
+                  x="532"
+                  y="140"
+                  text-anchor="middle"
+                  font-family="Cascadia Code, Consolas, monospace"
+                  font-size="14"
+                  font-weight="700"
+                  fill="#0f172a"
+                >
+                  16
+                </text>
+              </g>
+
+              <!-- Central Function Box -->
+              <rect
+                class="machine-box-glow"
+                x="270"
+                y="26"
+                width="280"
+                height="208"
+                rx="16"
+                fill="url(#boxGrad)"
+                stroke="#3776ab"
+                stroke-width="2.5"
+              />
+
+              <!-- Machine Header Plate -->
+              <rect x="285" y="38" width="250" height="30" rx="6" fill="#070d19" stroke="#334155" stroke-width="1" />
+              <text
+                id="machine-fn-title"
+                x="410"
+                y="58"
+                text-anchor="middle"
+                font-family="Cascadia Code, Consolas, monospace"
+                font-size="14"
+                font-weight="700"
+                fill="#ffd43b"
+              >
+                def square(x):
+              </text>
+
+              <!-- Gear Window Backdrop -->
+              <rect x="285" y="76" width="250" height="122" rx="10" fill="#050912" stroke="#334155" stroke-width="1.5" />
+
+              <!-- Gears inside clipped window (Python Blue & Yellow) -->
+              <g clip-path="url(#gearWindowClip)">
+                <!-- Gear 1 (Large Python Blue) centered at (358, 138) -->
+                <g transform="translate(358, 138)">
+                  <g class="gear gear-cw">
+                    <path
+                      d="M-6,-46 L6,-46 L8,-36 A37,37 0 0,1 18,-32 L26,-38 L34,-30 L28,-22 A37,37 0 0,1 32,-12 L42,-10 L42,2 L32,4 A37,37 0 0,1 28,14 L34,22 L26,30 L18,24 A37,37 0 0,1 8,28 L6,38 L-6,38 L-8,28 A37,37 0 0,1 -18,24 L-26,30 L-34,22 L-28,14 A37,37 0 0,1 -32,4 L-42,2 L-42,-10 L-32,-12 A37,37 0 0,1 -28,-22 L-34,-30 L-26,-38 L-18,-32 A37,37 0 0,1 -8,-36 Z"
+                      fill="#3776ab"
+                      stroke="#7dd3fc"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="0" cy="-4" r="15" fill="#050912" stroke="#7dd3fc" stroke-width="2" />
+                    <circle cx="0" cy="-4" r="5" fill="#ffd43b" />
+                  </g>
+                </g>
+
+                <!-- Gear 2 (Medium Python Yellow) centered at (432, 120) -->
+                <g transform="translate(432, 120)">
+                  <g class="gear gear-ccw">
+                    <path
+                      d="M-5,-33 L5,-33 L7,-25 A26,26 0 0,1 15,-21 L22,-25 L27,-19 L22,-12 A26,26 0 0,1 25,-4 L33,-2 L33,7 L25,9 A26,26 0 0,1 21,17 L25,24 L19,29 L12,24 A26,26 0 0,1 4,27 L2,35 L-7,35 L-9,27 A26,26 0 0,1 -17,23 L-24,27 L-29,21 L-24,14 A26,26 0 0,1 -27,6 L-35,4 L-35,-5 L-27,-7 A26,26 0 0,1 -23,-15 L-27,-22 L-21,-27 L-14,-22 A26,26 0 0,1 -6,-25 Z"
+                      fill="#ffd43b"
+                      stroke="#ca8a04"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="-1" cy="1" r="10" fill="#050912" stroke="#fef08a" stroke-width="2" />
+                    <circle cx="-1" cy="1" r="3.5" fill="#3776ab" />
+                  </g>
+                </g>
+
+                <!-- Gear 3 (Small Light Python Blue) centered at (484, 156) -->
+                <g transform="translate(484, 156)">
+                  <g class="gear gear-fast">
+                    <path
+                      d="M-4,-25 L4,-25 L5,-18 A19,19 0 0,1 12,-14 L18,-18 L22,-13 L18,-7 A19,19 0 0,1 20,0 L26,2 L26,9 L20,11 A19,19 0 0,1 16,17 L20,23 L15,27 L9,23 A19,19 0 0,1 2,25 L0,31 L-7,31 L-9,25 A19,19 0 0,1 -15,21 L-21,25 L-25,20 L-21,14 A19,19 0 0,1 -23,7 L-29,5 L-29,-2 L-23,-4 A19,19 0 0,1 -19,-10 L-23,-16 L-18,-20 L-12,-16 A19,19 0 0,1 -5,-18 Z"
+                      fill="#4b8bbe"
+                      stroke="#bae6fd"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="-1.5" cy="3" r="7" fill="#050912" stroke="#ffd43b" stroke-width="1.5" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- Formula Plate at bottom of box -->
+              <rect x="305" y="204" width="210" height="22" rx="4" fill="#070d19" stroke="#334155" stroke-width="1" />
+              <text
+                id="machine-fn-rule"
+                x="410"
+                y="219"
+                text-anchor="middle"
+                font-family="Cascadia Code, Consolas, monospace"
+                font-size="12"
+                font-weight="600"
+                fill="#e2e8f0"
+              >
+                return x * x
+              </text>
+            </svg>
+
+            <div class="machine-status-strip">
+              <div class="machine-status-text" id="machine-status-text">
+                <strong>Ready:</strong> Press <strong>Feed Input &amp; Run</strong> to send
+                <code>4</code> into <code>square(x)</code>.
+              </div>
+              <div class="machine-equation" id="machine-equation">square(4) → 16</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Step-by-Step Call Simulator -->
+      <section id="simulator" class="section" aria-labelledby="sim-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="sim-heading" class="section-title">02. Step-by-Step Call Simulator</h2>
+            <p class="section-subtitle">
+              Trace the exact order Python runs your code: first the function call, then the body,
+              then the return value.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface">
+          <div class="sim-controls-bar">
+            <div class="sim-buttons">
+              <button type="button" class="btn btn-primary" id="sim-play-btn">Play</button>
+              <button type="button" class="btn btn-blue" id="sim-next-btn">Next</button>
+              <button type="button" class="btn btn-secondary" id="sim-reset-btn">Reset</button>
+            </div>
+
+            <div class="speed-control">
+              <label for="sim-speed" class="field-label">Animation speed:</label>
+              <input
+                id="sim-speed"
+                type="range"
+                class="speed-slider"
+                min="0.5"
+                max="2.5"
+                step="0.25"
+                value="1"
+              />
+              <span class="speed-value" id="sim-speed-val">1.00x</span>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <!-- Code Panel -->
+            <div>
+              <div class="panel-heading">
+                <h3 class="panel-title">Code Panel</h3>
+                <span class="panel-meta" id="sim-phase-label">Step 0 of 3 · Ready</span>
+              </div>
+
+              <div class="code-frame" id="code-panel" aria-live="polite"></div>
+
+              <div class="step-narration" id="step-narration">
+                <div class="step-narration-label" id="step-narration-title">Ready to trace</div>
+                <div id="step-narration-body">
+                  Click <strong>Next</strong> to step line by line, or <strong>Play</strong> to run
+                  automatically.
+                </div>
+              </div>
+            </div>
+
+            <!-- Call Panel + Output Console -->
+            <div class="sim-side-stack">
+              <div class="inspect-box">
+                <div class="panel-heading">
+                  <h3 class="panel-title">Call Panel</h3>
+                  <span class="panel-meta" id="call-scope-label">Local variables</span>
+                </div>
+                <div class="kv-list">
+                  <div class="kv-row">
+                    <span class="kv-key">Function called</span>
+                    <span class="kv-val" id="call-fn-name">square(4)</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-key">Parameter <code id="call-param-name">x</code></span>
+                    <span class="kv-val is-blue" id="call-param-val">waiting...</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-key">Local <code id="call-local-name">result</code></span>
+                    <span class="kv-val is-yellow" id="call-local-val">not computed yet</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-key">Returned value</span>
+                    <span class="kv-val is-emerald" id="call-return-val">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="console-box" aria-live="polite">
+                <div class="console-header">
+                  <span>Output Console</span>
+                  <span id="console-type-label">Python 3</span>
+                </div>
+                <div class="console-output" id="sim-console">
+                  <div class="console-muted">Run the simulation to see the returned output.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: return vs print Comparison -->
+      <section id="compare" class="section" aria-labelledby="compare-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="compare-heading" class="section-title">03. <code>return</code> vs <code>print</code></h2>
+            <p class="section-subtitle">
+              Beginners often mix these up. <code>return</code> hands a value back to your program so
+              you can reuse it; <code>print</code> only writes text to the screen and returns
+              <code>None</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface">
+          <div class="compare-toolbar">
+            <div class="input-group">
+              <label for="compare-input" class="field-label">Try input number (n):</label>
+              <input
+                id="compare-input"
+                type="number"
+                class="num-input"
+                value="5"
+                step="1"
+              />
+            </div>
+            <button type="button" class="btn btn-primary" id="compare-run-both-btn">
+              Run Both Examples
+            </button>
+          </div>
+
+          <div class="compare-grid">
+            <!-- Left: return -->
+            <div class="compare-card">
+              <div>
+                <div class="compare-card-head">
+                  <h3 class="compare-card-title">Using <code>return</code></h3>
+                  <span class="state-tag is-good">Reusable Value</span>
+                </div>
+                <p class="compare-desc">
+                  Sends the result back to <code>total</code>, so you can store it and add
+                  <code>2</code> later.
+                </p>
+              </div>
+
+              <div class="code-frame" id="compare-code-return"></div>
+
+              <div class="trace-panel">
+                <div class="trace-row">
+                  <span class="trace-label">Value sent back by function</span>
+                  <span class="trace-value is-emerald" id="ret-sent-back">10</span>
+                </div>
+                <div class="trace-row">
+                  <span class="trace-label">Stored in <code>total</code></span>
+                  <span class="trace-value" id="ret-total-val">10 (int)</span>
+                </div>
+                <div class="trace-row">
+                  <span class="trace-label">Result of <code>total + 2</code></span>
+                  <span class="trace-value is-emerald" id="ret-reused">12 (Works)</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-blue" id="run-return-btn">
+                Run <code>return</code> Side
+              </button>
+            </div>
+
+            <!-- Right: print -->
+            <div class="compare-card">
+              <div>
+                <div class="compare-card-head">
+                  <h3 class="compare-card-title">Using <code>print</code></h3>
+                  <span class="state-tag is-warn">Screen Display Only</span>
+                </div>
+                <p class="compare-desc">
+                  Displays the number on screen, but hands back <code>None</code>—so trying math on
+                  <code>total</code> fails.
+                </p>
+              </div>
+
+              <div class="code-frame" id="compare-code-print"></div>
+
+              <div class="trace-panel">
+                <div class="trace-row">
+                  <span class="trace-label">Printed on screen inside function</span>
+                  <span class="trace-value" id="prt-screen-val">10</span>
+                </div>
+                <div class="trace-row">
+                  <span class="trace-label">Stored in <code>total</code></span>
+                  <span class="trace-value is-red" id="prt-total-val">None (NoneType)</span>
+                </div>
+                <div class="trace-row">
+                  <span class="trace-label">Result of <code>total + 2</code></span>
+                  <span class="trace-value is-red" id="prt-reused">TypeError with None</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-secondary" id="run-print-btn">
+                Run <code>print</code> Side
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Check Understanding Quiz -->
+      <section id="quiz" class="section" aria-labelledby="quiz-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="quiz-heading" class="section-title">04. Check Your Understanding</h2>
+            <p class="section-subtitle">
+              Answer 6 quick questions to lock in how Python functions, parameters, and return
+              values work.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface">
+          <div class="quiz-topbar">
+            <div class="quiz-nav-dots" id="quiz-nav-dots" role="tablist" aria-label="Quiz questions"></div>
+            <div class="quiz-progress-meta" id="quiz-progress-meta">
+              Question 1 of 6 · 0 of 6 correct
+            </div>
+          </div>
+
+          <div class="quiz-layout">
+            <div>
+              <div class="panel-heading">
+                <h3 class="panel-title">Example Code</h3>
+                <span class="panel-meta" id="quiz-code-meta">No <code>return</code> keyword</span>
+              </div>
+              <div class="code-frame" id="quiz-code-frame"></div>
+            </div>
+
+            <div>
+              <p class="quiz-question" id="quiz-question-text"></p>
+
+              <div class="quiz-options" id="quiz-options" role="radiogroup" aria-labelledby="quiz-question-text"></div>
+
+              <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+                <div class="quiz-feedback-title" id="quiz-feedback-title"></div>
+                <div id="quiz-feedback-body"></div>
+              </div>
+
+              <div class="quiz-actions">
+                <div class="quiz-pager">
+                  <button type="button" class="btn btn-secondary" id="quiz-prev-btn">
+                    Previous
+                  </button>
+                  <button type="button" class="btn btn-primary" id="quiz-next-btn">
+                    Next Question
+                  </button>
+                </div>
+                <button type="button" class="btn btn-secondary" id="quiz-reset-btn">
+                  Reset Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Python Functions Lab · Interactive beginner reference</span>
+        <span>Self-contained HTML, CSS, and JavaScript</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var FUNCTIONS = {
+          square: {
+            name: 'square',
+            param: 'x',
+            ruleText: 'return x * x',
+            compute: function (x) {
+              return x * x;
+            },
+            formatExpr: function (x, res) {
+              return x + ' * ' + x + ' = ' + res;
+            },
+            codeLines: function (x) {
+              return [
+                '<span class="tok-kw">def</span> <span class="tok-fn">square</span>(<span class="tok-param">x</span>):',
+                '    result <span class="tok-op">=</span> <span class="tok-param">x</span> <span class="tok-op">*</span> <span class="tok-param">x</span>',
+                '    <span class="tok-kw">return</span> result',
+                '',
+                'answer <span class="tok-op">=</span> <span class="tok-fn">square</span>(<span class="tok-num">' + x + '</span>)'
+              ];
+            }
+          },
+          double: {
+            name: 'double',
+            param: 'x',
+            ruleText: 'return x * 2',
+            compute: function (x) {
+              return x * 2;
+            },
+            formatExpr: function (x, res) {
+              return x + ' * 2 = ' + res;
+            },
+            codeLines: function (x) {
+              return [
+                '<span class="tok-kw">def</span> <span class="tok-fn">double</span>(<span class="tok-param">x</span>):',
+                '    result <span class="tok-op">=</span> <span class="tok-param">x</span> <span class="tok-op">*</span> <span class="tok-num">2</span>',
+                '    <span class="tok-kw">return</span> result',
+                '',
+                'answer <span class="tok-op">=</span> <span class="tok-fn">double</span>(<span class="tok-num">' + x + '</span>)'
+              ];
+            }
+          },
+          is_even: {
+            name: 'is_even',
+            param: 'x',
+            ruleText: 'return x % 2 == 0',
+            compute: function (x) {
+              return x % 2 === 0;
+            },
+            formatExpr: function (x, res) {
+              return x + ' % 2 == 0 → ' + formatPythonValue(res);
+            },
+            codeLines: function (x) {
+              return [
+                '<span class="tok-kw">def</span> <span class="tok-fn">is_even</span>(<span class="tok-param">x</span>):',
+                '    result <span class="tok-op">=</span> (<span class="tok-param">x</span> <span class="tok-op">%</span> <span class="tok-num">2</span> <span class="tok-op">==</span> <span class="tok-num">0</span>)',
+                '    <span class="tok-kw">return</span> result',
+                '',
+                'answer <span class="tok-op">=</span> <span class="tok-fn">is_even</span>(<span class="tok-num">' + x + '</span>)'
+              ];
+            }
+          },
+          cube: {
+            name: 'cube',
+            param: 'x',
+            ruleText: 'return x ** 3',
+            compute: function (x) {
+              return x * x * x;
+            },
+            formatExpr: function (x, res) {
+              return x + ' ** 3 = ' + res;
+            },
+            codeLines: function (x) {
+              return [
+                '<span class="tok-kw">def</span> <span class="tok-fn">cube</span>(<span class="tok-param">x</span>):',
+                '    result <span class="tok-op">=</span> <span class="tok-param">x</span> <span class="tok-op">**</span> <span class="tok-num">3</span>',
+                '    <span class="tok-kw">return</span> result',
+                '',
+                'answer <span class="tok-op">=</span> <span class="tok-fn">cube</span>(<span class="tok-num">' + x + '</span>)'
+              ];
+            }
+          },
+          sqrt: {
+            name: 'sqrt',
+            param: 'x',
+            ruleText: 'return x ** 0.5',
+            compute: function (x) {
+              if (x < 0) return 'ValueError';
+              return Math.sqrt(x);
+            },
+            formatExpr: function (x, res) {
+              if (x < 0) return 'x < 0 (needs x >= 0 for real sqrt)';
+              return x + ' ** 0.5 = ' + formatPythonValue(res);
+            },
+            codeLines: function (x) {
+              return [
+                '<span class="tok-kw">def</span> <span class="tok-fn">sqrt</span>(<span class="tok-param">x</span>):',
+                '    result <span class="tok-op">=</span> <span class="tok-param">x</span> <span class="tok-op">**</span> <span class="tok-num">0.5</span>',
+                '    <span class="tok-kw">return</span> result',
+                '',
+                'answer <span class="tok-op">=</span> <span class="tok-fn">sqrt</span>(<span class="tok-num">' + x + '</span>)'
+              ];
+            }
+          }
+        };
+
+        function formatPythonValue(val) {
+          if (val === 'ValueError') {
+            return 'Error';
+          }
+          if (typeof val === 'boolean') {
+            return val ? 'True' : 'False';
+          }
+          if (typeof val === 'number') {
+            return Number.isInteger(val) ? String(val) : String(Number(val.toFixed(4)));
+          }
+          return String(val);
+        }
+
+        function getPythonType(val) {
+          if (val === 'ValueError') return 'ValueError';
+          if (typeof val === 'boolean') return 'bool';
+          if (typeof val === 'number') return Number.isInteger(val) ? 'int' : 'float';
+          return 'NoneType';
+        }
+
+        var state = {
+          fnKey: 'square',
+          inputVal: 4,
+          step: 0, // 0 = ready, 1 = call, 2 = body, 3 = return
+          speed: 1.0,
+          isPlaying: false,
+          playTimer: null,
+          machineTimers: []
+        };
+
+        // DOM references
+        var fnButtons = document.querySelectorAll('.seg-btn[data-fn]');
+        var sharedInput = document.getElementById('shared-input');
+        var heroRunBtn = document.getElementById('hero-run-btn');
+        var machineRunBtn = document.getElementById('machine-run-btn');
+        var machineStage = document.getElementById('machine-stage');
+        var ballIn = document.getElementById('ball-in');
+        var ballOut = document.getElementById('ball-out');
+        var ballInText = document.getElementById('ball-in-text');
+        var ballOutText = document.getElementById('ball-out-text');
+        var machineFnTitle = document.getElementById('machine-fn-title');
+        var machineFnRule = document.getElementById('machine-fn-rule');
+        var machineStatusText = document.getElementById('machine-status-text');
+        var machineEquation = document.getElementById('machine-equation');
+
+        var simPlayBtn = document.getElementById('sim-play-btn');
+        var simNextBtn = document.getElementById('sim-next-btn');
+        var simResetBtn = document.getElementById('sim-reset-btn');
+        var simSpeedSlider = document.getElementById('sim-speed');
+        var simSpeedVal = document.getElementById('sim-speed-val');
+        var simPhaseLabel = document.getElementById('sim-phase-label');
+        var codePanel = document.getElementById('code-panel');
+        var stepNarrationTitle = document.getElementById('step-narration-title');
+        var stepNarrationBody = document.getElementById('step-narration-body');
+        var callFnName = document.getElementById('call-fn-name');
+        var callParamName = document.getElementById('call-param-name');
+        var callParamVal = document.getElementById('call-param-val');
+        var callLocalVal = document.getElementById('call-local-val');
+        var callReturnVal = document.getElementById('call-return-val');
+        var consoleTypeLabel = document.getElementById('console-type-label');
+        var simConsole = document.getElementById('sim-console');
+
+        function sanitizeInput(raw) {
+          var parsed = parseFloat(raw);
+          if (Number.isNaN(parsed)) {
+            return 0;
+          }
+          if (parsed > 9999) return 9999;
+          if (parsed < -9999) return -9999;
+          return parsed;
+        }
+
+        function clearMachineTimers() {
+          for (var i = 0; i < state.machineTimers.length; i++) {
+            clearTimeout(state.machineTimers[i]);
+          }
+          state.machineTimers = [];
+        }
+
+        function updateSpeedCSS() {
+          var baseMs = Math.round(2400 / state.speed);
+          document.documentElement.style.setProperty('--machine-duration', baseMs + 'ms');
+        }
+
+        function setMachinePhase(phase) {
+          var fn = FUNCTIONS[state.fnKey];
+          var x = state.inputVal;
+          var res = fn.compute(x);
+          var formattedIn = formatPythonValue(x);
+          var formattedOut = formatPythonValue(res);
+
+          ballInText.textContent = formattedIn;
+          ballOutText.textContent = formattedOut;
+          ballInText.setAttribute(
+            'font-size',
+            formattedIn.length > 6 ? '10' : formattedIn.length > 4 ? '12' : '15'
+          );
+          ballOutText.setAttribute(
+            'font-size',
+            formattedOut.length > 7 ? '9' : formattedOut.length > 5 ? '11' : '14'
+          );
+
+          machineStage.classList.remove('is-spinning');
+          ballIn.classList.remove('is-resting', 'is-entering');
+          ballOut.classList.remove('is-resting', 'is-exiting');
+
+          void ballIn.getBoundingClientRect();
+
+          if (phase === 0) {
+            ballIn.classList.add('is-resting');
+            machineStatusText.innerHTML =
+              '<strong>Ready:</strong> Press <strong>Feed Input &amp; Run</strong> to send <code>' +
+              formattedIn +
+              '</code> into <code>' +
+              fn.name +
+              '(x)</code>.';
+          } else if (phase === 1) {
+            ballIn.classList.add('is-entering');
+            machineStatusText.innerHTML =
+              '<strong>1. Input Pipe:</strong> Passing argument <code>' +
+              formattedIn +
+              '</code> into parameter <code>x</code>.';
+          } else if (phase === 2) {
+            machineStage.classList.add('is-spinning');
+            machineStatusText.innerHTML =
+              '<strong>2. Processing Inside Box:</strong> Running <code>' +
+              fn.formatExpr(formattedIn, formattedOut) +
+              '</code>.';
+          } else if (phase === 3) {
+            ballOut.classList.add('is-exiting');
+            machineStatusText.innerHTML =
+              '<strong>3. Output Pipe:</strong> Returned <code>' +
+              formattedOut +
+              '</code> (' +
+              getPythonType(res) +
+              ').';
+          }
+        }
+
+        function runFullMachineAnimation() {
+          clearMachineTimers();
+          var totalMs = Math.round(2400 / state.speed);
+          var stepDur = Math.round(totalMs * 0.36);
+
+          setMachinePhase(1);
+
+          state.machineTimers.push(
+            setTimeout(function () {
+              setMachinePhase(2);
+            }, stepDur)
+          );
+
+          state.machineTimers.push(
+            setTimeout(function () {
+              setMachinePhase(3);
+            }, stepDur * 2)
+          );
+        }
+
+        function renderSimulator() {
+          var fn = FUNCTIONS[state.fnKey];
+          var x = state.inputVal;
+          var formattedIn = formatPythonValue(x);
+          var res = fn.compute(x);
+          var formattedOut = formatPythonValue(res);
+          var outType = getPythonType(res);
+
+          machineFnTitle.textContent = 'def ' + fn.name + '(' + fn.param + '):';
+          machineFnRule.textContent = fn.ruleText;
+          machineEquation.textContent = fn.name + '(' + formattedIn + ') → ' + formattedOut;
+
+          var activeIndex = -1;
+          if (state.step === 1) activeIndex = 4;
+          else if (state.step === 2) activeIndex = 1;
+          else if (state.step === 3) activeIndex = 2;
+
+          var lines = fn.codeLines(formattedIn);
+          var html = '';
+          for (var i = 0; i < lines.length; i++) {
+            var isActive = i === activeIndex;
+            html +=
+              '<div class="code-line' +
+              (isActive ? ' is-active' : '') +
+              '">' +
+              '<span class="line-num">' +
+              (i + 1) +
+              '</span>' +
+              '<span class="line-arrow" aria-hidden="true">→</span>' +
+              '<span class="line-code">' +
+              (lines[i] || ' ') +
+              '</span>' +
+              '</div>';
+          }
+          codePanel.innerHTML = html;
+
+          callFnName.textContent = fn.name + '(' + formattedIn + ')';
+          callParamName.textContent = fn.param;
+
+          if (state.step === 0) {
+            simPhaseLabel.textContent = 'Step 0 of 3 · Ready';
+            stepNarrationTitle.textContent = 'Ready to trace';
+            stepNarrationBody.innerHTML =
+              'Click <strong>Next</strong> to step through call → body → return, or press <strong>Play</strong>.';
+            callParamVal.textContent = 'waiting...';
+            callLocalVal.textContent = 'not computed yet';
+            callReturnVal.textContent = '—';
+            consoleTypeLabel.textContent = 'Python 3';
+            simConsole.innerHTML =
+              '<div class="console-muted">Run the simulation to see the returned output.</div>';
+          } else if (state.step === 1) {
+            simPhaseLabel.textContent = 'Step 1 of 3 · Function Call';
+            stepNarrationTitle.textContent = '1. Calling the function';
+            stepNarrationBody.innerHTML =
+              'Line 5 calls <code>' +
+              fn.name +
+              '(' +
+              formattedIn +
+              ')</code>. Python jumps up to <code>def ' +
+              fn.name +
+              '(x):</code> and assigns <code>x = ' +
+              formattedIn +
+              '</code>.';
+            callParamVal.textContent = formattedIn + ' (' + getPythonType(x) + ')';
+            callLocalVal.textContent = 'not computed yet';
+            callReturnVal.textContent = '—';
+            consoleTypeLabel.textContent = 'Running...';
+            simConsole.innerHTML =
+              '<div class="console-prompt">&gt;&gt;&gt; answer = ' +
+              fn.name +
+              '(' +
+              formattedIn +
+              ')</div>' +
+              '<div class="console-muted">Waiting for return value...</div>';
+          } else if (state.step === 2) {
+            simPhaseLabel.textContent = 'Step 2 of 3 · Executing Body';
+            stepNarrationTitle.textContent = '2. Running the function body';
+            stepNarrationBody.innerHTML =
+              'Line 2 calculates <code>' +
+              fn.formatExpr(formattedIn, formattedOut) +
+              '</code> and stores it inside local variable <code>result</code>.';
+            callParamVal.textContent = formattedIn + ' (' + getPythonType(x) + ')';
+            callLocalVal.textContent = formattedOut + ' (' + outType + ')';
+            callReturnVal.textContent = '—';
+            consoleTypeLabel.textContent = 'Computing...';
+            simConsole.innerHTML =
+              '<div class="console-prompt">&gt;&gt;&gt; answer = ' +
+              fn.name +
+              '(' +
+              formattedIn +
+              ')</div>' +
+              '<div class="console-muted">Executing function body...</div>';
+          } else if (state.step === 3) {
+            simPhaseLabel.textContent = 'Step 3 of 3 · Returning Result';
+            stepNarrationTitle.textContent = '3. Returning the value';
+            stepNarrationBody.innerHTML =
+              'Line 3 executes <code>return result</code>, sending <code>' +
+              formattedOut +
+              '</code> back to <code>answer</code>.';
+            callParamVal.textContent = formattedIn + ' (' + getPythonType(x) + ')';
+            callLocalVal.textContent = formattedOut + ' (' + outType + ')';
+            callReturnVal.textContent = formattedOut + ' (' + outType + ')';
+            consoleTypeLabel.textContent = 'Returned ' + outType;
+            simConsole.innerHTML =
+              '<div class="console-prompt">&gt;&gt;&gt; answer = ' +
+              fn.name +
+              '(' +
+              formattedIn +
+              ')</div>' +
+              '<div class="console-prompt">&gt;&gt;&gt; answer</div>' +
+              '<div class="console-result">' +
+              formattedOut +
+              '</div>';
+          }
+
+          simNextBtn.disabled = state.step >= 3;
+          simPlayBtn.textContent = state.isPlaying ? 'Pause' : 'Play';
+        }
+
+        function stopPlaying() {
+          state.isPlaying = false;
+          if (state.playTimer) {
+            clearTimeout(state.playTimer);
+            state.playTimer = null;
+          }
+          simPlayBtn.textContent = 'Play';
+        }
+
+        function advanceStep() {
+          if (state.step >= 3) {
+            stopPlaying();
+            return;
+          }
+          state.step += 1;
+          clearMachineTimers();
+          setMachinePhase(state.step);
+          renderSimulator();
+        }
+
+        function scheduleNextAutoStep() {
+          if (!state.isPlaying) return;
+          if (state.step >= 3) {
+            stopPlaying();
+            return;
+          }
+          var intervalMs = Math.round(1250 / state.speed);
+          state.playTimer = setTimeout(function () {
+            advanceStep();
+            if (state.step < 3 && state.isPlaying) {
+              scheduleNextAutoStep();
+            } else {
+              stopPlaying();
+            }
+          }, intervalMs);
+        }
+
+        function resetSimulation() {
+          stopPlaying();
+          clearMachineTimers();
+          state.step = 0;
+          setMachinePhase(0);
+          renderSimulator();
+        }
+
+        fnButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nextFn = btn.getAttribute('data-fn');
+            if (!nextFn || !FUNCTIONS[nextFn]) return;
+            state.fnKey = nextFn;
+            fnButtons.forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            resetSimulation();
+          });
+        });
+
+        sharedInput.addEventListener('input', function () {
+          state.inputVal = sanitizeInput(sharedInput.value);
+          resetSimulation();
+        });
+
+        machineRunBtn.addEventListener('click', function () {
+          stopPlaying();
+          state.inputVal = sanitizeInput(sharedInput.value);
+          sharedInput.value = state.inputVal;
+          state.step = 3;
+          renderSimulator();
+          runFullMachineAnimation();
+        });
+
+        heroRunBtn.addEventListener('click', function () {
+          document.getElementById('machine').scrollIntoView({ behavior: 'smooth' });
+          stopPlaying();
+          state.inputVal = sanitizeInput(sharedInput.value);
+          sharedInput.value = state.inputVal;
+          state.step = 3;
+          renderSimulator();
+          runFullMachineAnimation();
+        });
+
+        simNextBtn.addEventListener('click', function () {
+          stopPlaying();
+          advanceStep();
+        });
+
+        simResetBtn.addEventListener('click', function () {
+          resetSimulation();
+        });
+
+        simPlayBtn.addEventListener('click', function () {
+          if (state.isPlaying) {
+            stopPlaying();
+            return;
+          }
+          if (state.step >= 3) {
+            state.step = 0;
+            setMachinePhase(0);
+            renderSimulator();
+          }
+          state.isPlaying = true;
+          simPlayBtn.textContent = 'Pause';
+          advanceStep();
+          if (state.step < 3) {
+            scheduleNextAutoStep();
+          } else {
+            stopPlaying();
+          }
+        });
+
+        simSpeedSlider.addEventListener('input', function () {
+          state.speed = parseFloat(simSpeedSlider.value);
+          simSpeedVal.textContent = state.speed.toFixed(2) + 'x';
+          updateSpeedCSS();
+        });
+
+        // Section 3: return vs print interactive comparison
+        var compareInput = document.getElementById('compare-input');
+        var compareRunBothBtn = document.getElementById('compare-run-both-btn');
+        var runReturnBtn = document.getElementById('run-return-btn');
+        var runPrintBtn = document.getElementById('run-print-btn');
+        var compareCodeReturn = document.getElementById('compare-code-return');
+        var compareCodePrint = document.getElementById('compare-code-print');
+        var retSentBack = document.getElementById('ret-sent-back');
+        var retTotalVal = document.getElementById('ret-total-val');
+        var retReused = document.getElementById('ret-reused');
+        var prtScreenVal = document.getElementById('prt-screen-val');
+        var prtTotalVal = document.getElementById('prt-total-val');
+        var prtReused = document.getElementById('prt-reused');
+
+        function buildStaticCodeHtml(lines, activeIdx) {
+          var out = '';
+          for (var i = 0; i < lines.length; i++) {
+            var activeClass = i === activeIdx ? ' is-active' : '';
+            out +=
+              '<div class="code-line' +
+              activeClass +
+              '">' +
+              '<span class="line-num">' +
+              (i + 1) +
+              '</span>' +
+              '<span class="line-arrow" aria-hidden="true">→</span>' +
+              '<span class="line-code">' +
+              (lines[i] || ' ') +
+              '</span>' +
+              '</div>';
+          }
+          return out;
+        }
+
+        function renderCompareCode(n, highlightReturn, highlightPrint) {
+          var nStr = formatPythonValue(n);
+          var returnLines = [
+            '<span class="tok-kw">def</span> <span class="tok-fn">add_five</span>(<span class="tok-param">n</span>):',
+            '    <span class="tok-kw">return</span> <span class="tok-param">n</span> <span class="tok-op">+</span> <span class="tok-num">5</span>',
+            '',
+            'total <span class="tok-op">=</span> <span class="tok-fn">add_five</span>(<span class="tok-num">' + nStr + '</span>)',
+            '<span class="tok-fn">print</span>(total <span class="tok-op">+</span> <span class="tok-num">2</span>)'
+          ];
+          var printLines = [
+            '<span class="tok-kw">def</span> <span class="tok-fn">show_plus_five</span>(<span class="tok-param">n</span>):',
+            '    <span class="tok-fn">print</span>(<span class="tok-param">n</span> <span class="tok-op">+</span> <span class="tok-num">5</span>)',
+            '',
+            'total <span class="tok-op">=</span> <span class="tok-fn">show_plus_five</span>(<span class="tok-num">' + nStr + '</span>)',
+            '<span class="tok-fn">print</span>(total <span class="tok-op">+</span> <span class="tok-num">2</span>)'
+          ];
+
+          compareCodeReturn.innerHTML = buildStaticCodeHtml(
+            returnLines,
+            highlightReturn ? 1 : -1
+          );
+          compareCodePrint.innerHTML = buildStaticCodeHtml(
+            printLines,
+            highlightPrint ? 1 : -1
+          );
+        }
+
+        function updateReturnSide(n) {
+          var sum = n + 5;
+          var reused = sum + 2;
+          var nType = getPythonType(sum);
+          retSentBack.textContent = formatPythonValue(sum);
+          retTotalVal.textContent = formatPythonValue(sum) + ' (' + nType + ')';
+          retReused.textContent = formatPythonValue(reused) + ' (Works)';
+        }
+
+        function updatePrintSide(n) {
+          var sum = n + 5;
+          prtScreenVal.textContent = formatPythonValue(sum);
+          prtTotalVal.textContent = 'None (NoneType)';
+          prtReused.textContent = 'TypeError: NoneType + int';
+        }
+
+        function updateCompareAll(highlightReturn, highlightPrint) {
+          var n = sanitizeInput(compareInput.value);
+          renderCompareCode(n, highlightReturn, highlightPrint);
+          updateReturnSide(n);
+          updatePrintSide(n);
+        }
+
+        compareInput.addEventListener('input', function () {
+          updateCompareAll(false, false);
+        });
+        compareRunBothBtn.addEventListener('click', function () {
+          var n = sanitizeInput(compareInput.value);
+          compareInput.value = n;
+          updateCompareAll(true, true);
+        });
+        runReturnBtn.addEventListener('click', function () {
+          var n = sanitizeInput(compareInput.value);
+          compareInput.value = n;
+          renderCompareCode(n, true, false);
+          updateReturnSide(n);
+        });
+        runPrintBtn.addEventListener('click', function () {
+          var n = sanitizeInput(compareInput.value);
+          compareInput.value = n;
+          renderCompareCode(n, false, true);
+          updatePrintSide(n);
+        });
+
+        // Section 4: Multi-question Quiz (6 beginner questions)
+        var QUIZ_QUESTIONS = [
+          {
+            meta: 'No return keyword',
+            question: 'What does a function return if it has no <code>return</code> statement?',
+            codeLines: [
+              '<span class="tok-kw">def</span> <span class="tok-fn">greet</span>(<span class="tok-param">name</span>):',
+              '    <span class="tok-fn">print</span>(<span class="tok-str">"Hello,"</span>, <span class="tok-param">name</span>)',
+              '',
+              'result <span class="tok-op">=</span> <span class="tok-fn">greet</span>(<span class="tok-str">"Maya"</span>)',
+              '<span class="tok-fn">print</span>(result)'
+            ],
+            options: [
+              { id: '0', label: '<code>0</code> (the number zero)' },
+              { id: 'None', label: '<code>None</code> (Python\'s special "nothing" value)' },
+              { id: 'False', label: '<code>False</code> (a boolean value)' },
+              { id: 'Error', label: 'Python raises a <code>SyntaxError</code>' }
+            ],
+            correctId: 'None',
+            correctTitle: 'Correct! It returns None.',
+            correctBody:
+              'When a Python function reaches the end of its body without a <code>return</code> statement, Python automatically returns <code>None</code> to represent "no value."',
+            wrongTitle: 'Not quite — the answer is None.',
+            wrongBody:
+              'Python does not return <code>0</code>, <code>False</code>, or raise an error when <code>return</code> is omitted. Instead, every function without a <code>return</code> statement automatically returns <code>None</code>.'
+          },
+          {
+            meta: 'Function definition syntax',
+            question: 'Which Python keyword is used to define a new function?',
+            codeLines: [
+              '<span class="tok-op">___</span> <span class="tok-fn">say_hi</span>():',
+              '    <span class="tok-kw">return</span> <span class="tok-str">"Hi there!"</span>',
+              '',
+              '<span class="tok-fn">print</span>(<span class="tok-fn">say_hi</span>())'
+            ],
+            options: [
+              { id: 'func', label: '<code>func</code>' },
+              { id: 'def', label: '<code>def</code>' },
+              { id: 'function', label: '<code>function</code>' },
+              { id: 'define', label: '<code>define</code>' }
+            ],
+            correctId: 'def',
+            correctTitle: 'Correct! Python uses def.',
+            correctBody:
+              'In Python, <code>def</code> (short for "define") starts every function header, followed by the function name, parentheses <code>()</code>, and a colon <code>:</code>.',
+            wrongTitle: 'Not quite — the keyword is def.',
+            wrongBody:
+              'Other languages use <code>function</code> or <code>func</code>, but Python always uses <code>def</code> to define a function.'
+          },
+          {
+            meta: 'Arguments vs parameters',
+            question: 'In the call <code>cube(3)</code>, what is the value <code>3</code> called?',
+            codeLines: [
+              '<span class="tok-kw">def</span> <span class="tok-fn">cube</span>(<span class="tok-param">x</span>):',
+              '    <span class="tok-kw">return</span> <span class="tok-param">x</span> <span class="tok-op">**</span> <span class="tok-num">3</span>',
+              '',
+              'volume <span class="tok-op">=</span> <span class="tok-fn">cube</span>(<span class="tok-num">3</span>)'
+            ],
+            options: [
+              { id: 'arg', label: 'An <strong>argument</strong> passed into parameter <code>x</code>' },
+              { id: 'ret', label: 'A <strong>return value</strong>' },
+              { id: 'kw', label: 'A <strong>keyword</strong>' },
+              { id: 'loop', label: 'A <strong>loop counter</strong>' }
+            ],
+            correctId: 'arg',
+            correctTitle: 'Correct! 3 is an argument.',
+            correctBody:
+              '<code>x</code> inside <code>def cube(x):</code> is the parameter (the placeholder), while <code>3</code> in <code>cube(3)</code> is the argument (the actual value sent in).',
+            wrongTitle: 'Not quite — 3 is an argument.',
+            wrongBody:
+              'When you call a function like <code>cube(3)</code>, the concrete value you pass inside the parentheses is called an <strong>argument</strong>.'
+          },
+          {
+            meta: 'Early return behavior',
+            question: 'What does <code>mystery(5)</code> return in this code?',
+            codeLines: [
+              '<span class="tok-kw">def</span> <span class="tok-fn">mystery</span>(<span class="tok-param">n</span>):',
+              '    <span class="tok-kw">return</span> <span class="tok-param">n</span> <span class="tok-op">*</span> <span class="tok-num">2</span>',
+              '    <span class="tok-kw">return</span> <span class="tok-param">n</span> <span class="tok-op">+</span> <span class="tok-num">10</span>',
+              '',
+              '<span class="tok-fn">print</span>(<span class="tok-fn">mystery</span>(<span class="tok-num">5</span>))'
+            ],
+            options: [
+              { id: '10', label: '<code>10</code>' },
+              { id: '15', label: '<code>15</code>' },
+              { id: '25', label: '<code>25</code>' },
+              { id: 'None', label: '<code>None</code>' }
+            ],
+            correctId: '10',
+            correctTitle: 'Correct! It returns 10.',
+            correctBody:
+              'As soon as Python hits a <code>return</code> statement, the function stops immediately and exits—so line 2 returns <code>5 * 2 = 10</code> and line 3 never runs.',
+            wrongTitle: 'Not quite — it returns 10.',
+            wrongBody:
+              'The <code>return</code> statement immediately ends the function. Line 2 returns <code>5 * 2 = 10</code>, so Python never reaches <code>return n + 10</code>.'
+          },
+          {
+            meta: 'Reusing return vs print',
+            question: 'What happens when you run <code>total = show(4) + 2</code>?',
+            codeLines: [
+              '<span class="tok-kw">def</span> <span class="tok-fn">show</span>(<span class="tok-param">n</span>):',
+              '    <span class="tok-fn">print</span>(<span class="tok-param">n</span>)',
+              '',
+              'total <span class="tok-op">=</span> <span class="tok-fn">show</span>(<span class="tok-num">4</span>) <span class="tok-op">+</span> <span class="tok-num">2</span>'
+            ],
+            options: [
+              { id: '6', label: '<code>total</code> becomes <code>6</code>' },
+              { id: 'typeerr', label: 'It prints <code>4</code>, then raises a <code>TypeError</code>' },
+              { id: '42', label: '<code>total</code> becomes <code>"42"</code>' },
+              { id: '4', label: '<code>total</code> becomes <code>4</code>' }
+            ],
+            correctId: 'typeerr',
+            correctTitle: 'Correct! It prints 4, then raises TypeError.',
+            correctBody:
+              '<code>show(4)</code> prints <code>4</code> to the screen and returns <code>None</code>. Trying <code>None + 2</code> causes a <code>TypeError</code> because you cannot add a number to <code>None</code>.',
+            wrongTitle: 'Not quite — Python raises a TypeError.',
+            wrongBody:
+              'Because <code>show(4)</code> uses <code>print</code> instead of <code>return</code>, it sends back <code>None</code>. Adding <code>None + 2</code> fails with a <code>TypeError</code>.'
+          },
+          {
+            meta: 'Parentheses call the function',
+            question: 'What happens on line 4 when <code>ping</code> has no parentheses <code>()</code>?',
+            codeLines: [
+              '<span class="tok-kw">def</span> <span class="tok-fn">ping</span>():',
+              '    <span class="tok-kw">return</span> <span class="tok-str">"pong"</span>',
+              '',
+              'result <span class="tok-op">=</span> ping'
+            ],
+            options: [
+              { id: 'pong', label: '<code>ping</code> runs and <code>result</code> is <code>"pong"</code>' },
+              { id: 'ref', label: '<code>result</code> points to the function itself without running it' },
+              { id: 'none', label: '<code>result</code> becomes <code>None</code>' },
+              { id: 'err', label: 'Python raises a <code>SyntaxError</code>' }
+            ],
+            correctId: 'ref',
+            correctTitle: 'Correct! Parentheses are needed to run it.',
+            correctBody:
+              'Without <code>()</code>, <code>ping</code> refers to the function object itself without executing its body. Add parentheses—<code>ping()</code>—to actually call the function.',
+            wrongTitle: 'Not quite — it does not run without ().',
+            wrongBody:
+              'Writing a function name without parentheses refers to the function without calling it. You need <code>ping()</code> to run the code and get <code>"pong"</code>.'
+          }
+        ];
+
+        var quizState = {
+          index: 0,
+          answers: {} // questionIndex -> chosenOptionId
+        };
+
+        var quizNavDots = document.getElementById('quiz-nav-dots');
+        var quizProgressMeta = document.getElementById('quiz-progress-meta');
+        var quizCodeMeta = document.getElementById('quiz-code-meta');
+        var quizCodeFrame = document.getElementById('quiz-code-frame');
+        var quizQuestionText = document.getElementById('quiz-question-text');
+        var quizOptionsEl = document.getElementById('quiz-options');
+        var quizFeedback = document.getElementById('quiz-feedback');
+        var quizFeedbackTitle = document.getElementById('quiz-feedback-title');
+        var quizFeedbackBody = document.getElementById('quiz-feedback-body');
+        var quizPrevBtn = document.getElementById('quiz-prev-btn');
+        var quizNextBtn = document.getElementById('quiz-next-btn');
+        var quizResetBtn = document.getElementById('quiz-reset-btn');
+
+        var OPTION_KEYS = ['A', 'B', 'C', 'D'];
+
+        function getCorrectCount() {
+          var count = 0;
+          for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+            if (quizState.answers[i] === QUIZ_QUESTIONS[i].correctId) {
+              count += 1;
+            }
+          }
+          return count;
+        }
+
+        function renderQuiz() {
+          var q = QUIZ_QUESTIONS[quizState.index];
+          var chosen = quizState.answers[quizState.index];
+          var correctCount = getCorrectCount();
+
+          // Nav dots
+          var dotsHtml = '';
+          for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+            var ans = quizState.answers[i];
+            var cls = 'quiz-step-btn';
+            if (ans !== undefined) {
+              cls += ans === QUIZ_QUESTIONS[i].correctId ? ' is-done-correct' : ' is-done-wrong';
+            }
+            dotsHtml +=
+              '<button type="button" class="' +
+              cls +
+              '" data-q-idx="' +
+              i +
+              '"' +
+              (i === quizState.index ? ' aria-current="true"' : '') +
+              '>' +
+              (i + 1) +
+              '</button>';
+          }
+          quizNavDots.innerHTML = dotsHtml;
+
+          quizProgressMeta.textContent =
+            'Question ' +
+            (quizState.index + 1) +
+            ' of ' +
+            QUIZ_QUESTIONS.length +
+            ' · ' +
+            correctCount +
+            ' of ' +
+            QUIZ_QUESTIONS.length +
+            ' correct';
+
+          quizCodeMeta.innerHTML = q.meta;
+          quizCodeFrame.innerHTML = buildStaticCodeHtml(q.codeLines);
+          quizQuestionText.innerHTML = q.question;
+
+          var optsHtml = '';
+          for (var j = 0; j < q.options.length; j++) {
+            var opt = q.options[j];
+            var optCls = 'quiz-opt';
+            if (chosen === opt.id) {
+              optCls += opt.id === q.correctId ? ' is-correct' : ' is-wrong';
+            }
+            optsHtml +=
+              '<button type="button" class="' +
+              optCls +
+              '" data-opt="' +
+              opt.id +
+              '" aria-checked="' +
+              (chosen === opt.id ? 'true' : 'false') +
+              '">' +
+              '<span class="quiz-opt-key">' +
+              OPTION_KEYS[j] +
+              '</span>' +
+              '<span>' +
+              opt.label +
+              '</span>' +
+              '</button>';
+          }
+          quizOptionsEl.innerHTML = optsHtml;
+
+          quizFeedback.classList.remove('is-visible', 'is-correct', 'is-wrong');
+          if (chosen !== undefined) {
+            var isCorrect = chosen === q.correctId;
+            quizFeedback.classList.add('is-visible', isCorrect ? 'is-correct' : 'is-wrong');
+            quizFeedbackTitle.textContent = isCorrect ? q.correctTitle : q.wrongTitle;
+            quizFeedbackBody.innerHTML = isCorrect ? q.correctBody : q.wrongBody;
+          }
+
+          quizPrevBtn.disabled = quizState.index === 0;
+          quizNextBtn.disabled = quizState.index === QUIZ_QUESTIONS.length - 1;
+        }
+
+        quizNavDots.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-q-idx]');
+          if (!btn) return;
+          quizState.index = parseInt(btn.getAttribute('data-q-idx'), 10);
+          renderQuiz();
+        });
+
+        quizOptionsEl.addEventListener('click', function (e) {
+          var optBtn = e.target.closest('.quiz-opt');
+          if (!optBtn) return;
+          quizState.answers[quizState.index] = optBtn.getAttribute('data-opt');
+          renderQuiz();
+        });
+
+        quizPrevBtn.addEventListener('click', function () {
+          if (quizState.index > 0) {
+            quizState.index -= 1;
+            renderQuiz();
+          }
+        });
+
+        quizNextBtn.addEventListener('click', function () {
+          if (quizState.index < QUIZ_QUESTIONS.length - 1) {
+            quizState.index += 1;
+            renderQuiz();
+          }
+        });
+
+        quizResetBtn.addEventListener('click', function () {
+          quizState.answers = {};
+          quizState.index = 0;
+          renderQuiz();
+        });
+
+        // Initial render
+        updateSpeedCSS();
+        setMachinePhase(0);
+        renderSimulator();
+        updateCompareAll(false, false);
+        renderQuiz();
+      })();
+    </script>
+  </body>
+</html>

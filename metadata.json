@@ -1,0 +1,8 @@
+{
+  "name": "Python Functions Lab",
+  "description": "An interactive beginner guide to Python functions featuring an animated function machine, step-by-step call simulator, return vs print comparison, and comprehension quiz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
